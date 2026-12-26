@@ -95,6 +95,13 @@
          s1 = rho1*rho1
          s2 = rho2*rho2
 
+         ! Each sweep in rho starts anew. The last cells of the previous sweep
+         ! can lie outside the plasma, where the search ends far from here.
+         IF (i == 1) THEN
+            rt = -1
+            zt = 0
+         END IF
+
          ! Get first gridpoint
          CALL beams3d_suv2rzp(s1,u1,p1,rt(1),zt(1),pt(1))
 

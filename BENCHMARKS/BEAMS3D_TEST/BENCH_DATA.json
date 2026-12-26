@@ -344,10 +344,10 @@
         ]
     },
     "ORBITS_dist": {
-        "dense_total": 3550987340000000.0,
-        "ipower_total": 883.704179,
-        "epower_total": 1730.36727,
-        "j_total": -29.6766628
+        "dense_total": 9231254191409168.0,
+        "ipower_total": 2240.542602,
+        "epower_total": 4717.991366,
+        "j_total": -85.052329
     },
     "ORBITS_depo": {
         "Shinethrough": [

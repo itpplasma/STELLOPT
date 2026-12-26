@@ -2445,6 +2445,7 @@ MODULE beams3d_physics_mod
          !     Local Variables
          !        freq_bounce Approx bounce frequency
          !--------------------------------------------------------------
+         INTEGER :: nout
          DOUBLE PRECISION :: vll, B, dt_temp
          DOUBLE PRECISION :: q(3)
 
@@ -2476,10 +2477,12 @@ MODULE beams3d_physics_mod
 
          ! Calculate number of integration timesteps per output timestep
          ! The tolerance keeps rounding in T_END = N*dt from adding a step.
-         ndt_max = CEILING(my_end/(dt_temp*NPOINC) - 1D-9)
+         ! Beams store injection and ionization first and have fewer intervals left
+         nout = MAX(NPOINC - MAX(mytdex,1) + 1, 1)
+         ndt_max = CEILING(my_end/(dt_temp*nout) - 1D-9)
           
          ! Adjust dt to match ndt_max
-         dt_out = my_end/(ndt_max*NPOINC)
+         dt_out = my_end/(ndt_max*nout)
 
          RETURN
 

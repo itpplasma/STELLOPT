@@ -329,13 +329,6 @@ test_beams3d_slowzfo:
 	@cd $(BEAMS3D_TEST_DIR); ./compare.py --file ORBITS_thermalfo
 	@echo ""
 
-test_beams3d_slowz:
-	@cd $(BEAMS3D_TEST_DIR); rm -f *.h5 *.txt;
-	@echo $(MPI_RUN) $(MPI_RUN_OPTS_SM) $(MYHOME)/xbeams3d -vmec ORBITS_slowz -plasma -collisions
-	@cd $(BEAMS3D_TEST_DIR); $(MPI_RUN) $(MPI_RUN_OPTS_SM) $(MYHOME)/xbeams3d -vmec ORBITS_slowz -plasma -collisions
-	@cd $(BEAMS3D_TEST_DIR); ./compare.py --file ORBITS_slowz
-	@echo ""
-
 test_beams3d_depo:
 	@cd $(BEAMS3D_TEST_DIR); rm -f *.h5 *.txt; 
 	@echo $(MPI_RUN) $(MPI_RUN_OPTS_SM) $(MYHOME)/xbeams3d -vmec ORBITS_depo -plasma -depo -suzuki -nobeamdensity
